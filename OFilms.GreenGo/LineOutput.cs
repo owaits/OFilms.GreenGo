@@ -1,7 +1,9 @@
-﻿using System;
+﻿using OFilms.GreenGo.Project.JsonConverters;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OFilms.GreenGo.Project
@@ -24,7 +26,8 @@ namespace OFilms.GreenGo.Project
         /// <summary>
         /// Gets or sets a limitter to apply to the output.
         /// </summary>
-        public int Limiter { get; set; }
+        [JsonConverter(typeof(NullableIntConverter))]
+        public int? Limiter { get; set; }
 
         /// <summary>
         /// Gets or sets the level of audio that is fed to this output from the input.

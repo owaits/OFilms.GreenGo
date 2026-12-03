@@ -1,7 +1,9 @@
-﻿using System;
+﻿using OFilms.GreenGo.Project.JsonConverters;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OFilms.GreenGo.Project
@@ -29,21 +31,24 @@ namespace OFilms.GreenGo.Project
     /// Settings to control how the RDX interface interacts with the Radio.
     /// </summary>
     public class RadioPort
-    {          
+    {
         /// <summary>
         /// Gets or sets how quickly the gate responds to activity.
         /// </summary>
-        public CompressorAttack Compressor { get; set; }
+        [JsonConverter(typeof(NullableEnumConverter<CompressorAttack>))]
+        public CompressorAttack? Compressor { get; set; }
 
         /// <summary>
         /// Gets or sets the gate threshold in dB.
         /// </summary>
-        public int GateThreshold { get; set; }
+        [JsonConverter(typeof(NullableIntConverter))]
+        public int? GateThreshold { get; set; }
 
         /// <summary>
         /// Gets or sets the how long it takes before the input is gated.
         /// </summary>
-        public GateHold GateHold { get; set; }
+        [JsonConverter(typeof(NullableEnumConverter<GateHold>))]
+        public GateHold? GateHold { get; set; }
 
         /// <summary>
         /// Gets or sets the output level to the radio.
@@ -53,7 +58,8 @@ namespace OFilms.GreenGo.Project
         /// <summary>
         /// Gets or sets the output limiter level in dB.
         /// </summary>
-        public int OutputLimiter { get; set; }
+        [JsonConverter(typeof(NullableIntConverter))]
+        public int? OutputLimiter { get; set; }
 
         /// <summary>
         /// Gets or sets how the TX on the Radio is controlled from the GreenGo network.

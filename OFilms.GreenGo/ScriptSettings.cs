@@ -10,14 +10,9 @@ namespace OFilms.GreenGo.Project
 {
     public class ScriptSettings
     {
-        public ScriptSettings()
-        {
-
-        }
-
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         [JsonPropertyName("status")]
-        public string Status { get; set; }
+        public string? Status { get; set; }
     }
 }

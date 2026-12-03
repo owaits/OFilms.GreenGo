@@ -41,5 +41,13 @@ namespace OFilms.GreenGo.Config.Tests
             var project = GreenGoProject.Load("Sleeping Beauty 2025.gg5");
             project.Save("CompareProject3.gg5");
         }
+
+        [TestMethod]
+        [DeploymentItem("TestFiles/Bede's Cabaret.gg5")]
+        public void LoadSaveComparisonTest4()
+        {
+            var project = GreenGoProject.Load("Bede's Cabaret.gg5");
+            project.Save("CompareProject4.gg5");
+        }
     }
 }
