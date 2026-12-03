@@ -14,6 +14,7 @@ namespace OFilms.GreenGo.Project.DeviceProfiles
         protected DeviceProfile(string name)
         {
             Name = name;
+            ScriptSettings = new ScriptSettings();
         }
 
         /// <summary>

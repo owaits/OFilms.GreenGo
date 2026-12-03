@@ -17,6 +17,7 @@ namespace OFilms.GreenGo.Project.DeviceProfiles
         /// </summary>
         public BPXProfile() : base("BPX")
         {
+            DeviceSettings = new BPXSettings();
         }
 
         /// <summary>
